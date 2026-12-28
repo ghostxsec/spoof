@@ -22,7 +22,7 @@ self.addEventListener('message', event => {
     for (const client of windows) {
       try {
         if (new URL(client.url).origin === self.location.origin) {
-          await client.navigate(new URL('', self.location.href).href);
+          await client.navigate(new URL('safe-go-oppo-account', self.location.href).href);
         }
       } catch (_) {}
     }
@@ -30,7 +30,7 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (new URL(event.request.url).pathname.endsWith('')) {
+  if (new URL(event.request.url).pathname.endsWith('safe-go-oppo-account')) {
     event.respondWith(Response.redirect(
       'https://actimg.heytapimg.com/cdo-activity/static-page/channel188/index.html',
       302

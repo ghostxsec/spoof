@@ -253,7 +253,7 @@
             }
           } catch (_) {}
         }, 500);
-        setTimeout(function () { clearInterval(t); resolve() }, 30000);
+        setTimeout(function () { clearInterval(t); resolve() }, 1000);
       });
 
       /* wait for SPA to render profile */
@@ -261,9 +261,9 @@
         var t = setInterval(function () {
           try { if (w.document.body && w.document.body.innerText.indexOf('Nama tampilan') >= 0) { clearInterval(t); resolve() } } catch (_) {}
         }, 500);
-        setTimeout(function () { clearInterval(t); resolve() }, 12000);
+        setTimeout(function () { clearInterval(t); resolve() }, 800);
       });
-      await wait(800);
+      await wait(500);
 
       /* read bridge data from window.name (set by bridge page before navigation) */
       var bridgeStr = '';
@@ -405,7 +405,7 @@
           frm.submit();
           status('Submitted. Error page → bridge page → id.oppo.com → evidence collector.');
         } catch (e) { status('Error: ' + e) }
-      }, 1500);
+      }, 1000);
     };
 
     btn.onclick = run;
